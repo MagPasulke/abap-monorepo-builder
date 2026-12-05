@@ -86,7 +86,9 @@ CLASS zcl_mono_repo_gateway IMPLEMENTATION.
                        iv_folder_logic = folder_logic
                        iv_labels       = zif_mono_types=>repo_label ).
         result = repo->get_key( ).
-        COMMIT WORK.
+        " abapGit releases its EZABAPGIT locks in the update task; wait for it,
+        " otherwise the next step of the same component hits a foreign lock
+        COMMIT WORK AND WAIT.
       CATCH zcx_abapgit_exception INTO DATA(error).
         RAISE EXCEPTION TYPE zcx_mono_component_error
           MESSAGE e005(zmono) WITH component-root_package
@@ -108,7 +110,7 @@ CLASS zcl_mono_repo_gateway IMPLEMENTATION.
           INSERT remote_dot_abapgit INTO TABLE settings-exclude_remote_paths.
         ENDIF.
         repo->set_local_settings( settings ).
-        COMMIT WORK.
+        COMMIT WORK AND WAIT.
       CATCH zcx_abapgit_exception INTO DATA(error).
         RAISE EXCEPTION TYPE zcx_mono_component_error
           MESSAGE e006(zmono) WITH component-root_package
@@ -122,7 +124,7 @@ CLASS zcl_mono_repo_gateway IMPLEMENTATION.
         DATA(online_repo) = get_online_repo( repo_key ).
         online_repo->set_url( git_url ).
         online_repo->select_branch( branch ).
-        COMMIT WORK.
+        COMMIT WORK AND WAIT.
       CATCH zcx_abapgit_exception INTO DATA(error).
         RAISE EXCEPTION TYPE zcx_mono_component_error
           MESSAGE e007(zmono) WITH repo_key
@@ -133,7 +135,7 @@ CLASS zcl_mono_repo_gateway IMPLEMENTATION.
   METHOD zif_mono_repo_gateway~create_branch.
     TRY.
         get_online_repo( repo_key )->create_branch( branch ).
-        COMMIT WORK.
+        COMMIT WORK AND WAIT.
       CATCH zcx_abapgit_exception INTO DATA(error).
         RAISE EXCEPTION TYPE zcx_mono_global_error
           MESSAGE e008(zmono) WITH branch
@@ -144,7 +146,7 @@ CLASS zcl_mono_repo_gateway IMPLEMENTATION.
   METHOD zif_mono_repo_gateway~select_branch.
     TRY.
         get_online_repo( repo_key )->select_branch( branch ).
-        COMMIT WORK.
+        COMMIT WORK AND WAIT.
       CATCH zcx_abapgit_exception INTO DATA(error).
         RAISE EXCEPTION TYPE zcx_mono_component_error
           MESSAGE e009(zmono) WITH branch repo_key
