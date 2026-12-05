@@ -29,7 +29,6 @@ On-ramps: `/triage` for incoming issues, `/diagnosing-bugs` for hard bugs, `/way
 ## Verification
 
 - `npm test`: abaplint, TypeScript typecheck and ABAP Unit transpiled to JavaScript (off-stack, no SAP system). `zmono_import` is excluded from the transpiled run (selection screen).
-- Known red: `ltcl_importer->imports_all_components` fails off-stack due to a transpiler bug with `BEGIN OF ENUM … STRUCTURE` (abaplint/transpiler#2280). It passes on SAP.
 - The authoritative check is ABAP Unit and syntax on the SAP system, see SAP sync.
 
 ## ABAP documentation
