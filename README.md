@@ -57,7 +57,7 @@ Run report `ZMONO_IMPORT` in dialog (background runs are rejected):
 | Packages | Root packages: single values, wildcards, intervals, exclusions |
 | Git URL | Remote repository URL |
 | Folder logic | `PREFIX`, `FULL` or `MIXED` (abapGit folder logic for subpackages) |
-| Top folder | Optional relative path in the remote, e.g. `abap/backend` |
+| Top folder | Optional relative path in the remote, e.g. the system ID `a4h` as in the screenshot; nested paths like `abap/a4h` work too |
 
 At the start the abapGit login popup asks for user and password or token. After the PR is merged, switch the repositories to the default branch yourself.
 
